@@ -42,6 +42,7 @@ public class BusOptions
 {
     public string Url { get; set; } = "https://data.bus-data.dft.gov.uk/api/v1/datafeed/";
     public string ApiKey { get; set; } = "";
+    public string BulkUrl { get; set; } = "https://data.bus-data.dft.gov.uk/avl/download/bulk_archive";   // used when there is no ApiKey
     public int PollSeconds { get; set; } = 20;
 }
 public class MetroOptions

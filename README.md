@@ -43,7 +43,7 @@ cd frontend && npm install && npm run dev   # screen on http://localhost:5173
 | Panel | Source | What you need | Config |
 |---|---|---|---|
 | Cameras, incidents, accidents, roadworks, events, car parks, journey times | Tyne & Wear UTMC Open Data Service, API v2 | Free account at netraveldata.co.uk (HTTP Basic auth) | `UTMC_USERNAME`, `UTMC_PASSWORD` |
-| Buses | DfT Bus Open Data Service, SIRI-VM location feed | Free API key at data.bus-data.dft.gov.uk | `BODS_API_KEY` |
+| Buses | DfT Bus Open Data Service, SIRI-VM location feed | Nothing: without a key it uses DfT's public all-England download (~2.5 MB every 30 s, ~300 MB/hour). A free key from data.bus-data.dft.gov.uk cuts that to a few KB | `BODS_API_KEY` |
 | Metro trains + departures | Nexus real-time arrivals feed used by the Pop app | No key - **but not a published open API**, see below | `Metro` section |
 | Weather | Open-Meteo | No key (free tier is for non-commercial use) | `Weather:Url` |
 | Base map | CARTO dark tiles on OpenStreetMap data | Free API key at carto.com/basemaps/apikey | `VITE_CARTO_KEY` in `frontend/.env.local` |

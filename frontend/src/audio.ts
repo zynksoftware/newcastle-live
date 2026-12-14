@@ -151,6 +151,7 @@ class AudioEngine {
     if (!this.voiceOn || this.speech === 'off' || !this.running) return show()
     const natural = this.speech === 'browser' ? await this.neural(text) : undefined   // takes a few seconds; the music carries on
     show()
+    if (this.speech === 'browser' && !natural && !this.neuralFailed) return            // voice model still loading: stay quiet rather than use a robot voice
     this.duck(true)
     try {
       await this.chime()
@@ -161,14 +162,15 @@ class AudioEngine {
   }
 
   private worker?: Worker
-  private neuralFailed = false
+  private neuralFailed = false   // only ever set if Kokoro has never worked in this browser
+  private neuralWorked = false
   private jobs = new Map<number, (d: { audio?: Float32Array; rate?: number }) => void>()
   private jobId = 0
   private neuralWorker() {
     if (!this.worker) {
       this.worker = new Worker(new URL('./voice.worker.ts', import.meta.url), { type: 'module' })
       this.worker.onmessage = e => { this.jobs.get(e.data.id)?.(e.data); this.jobs.delete(e.data.id) }
-      this.worker.onerror = () => { this.neuralFailed = true; this.jobs.forEach(done => done({})); this.jobs.clear() }
+      this.worker.onerror = () => { this.neuralFailed ||= !this.neuralWorked; this.jobs.forEach(done => done({})); this.jobs.clear() }
     }
     return this.worker
   }
@@ -181,7 +183,8 @@ class AudioEngine {
       const late = setTimeout(() => { this.jobs.delete(id); res(undefined) }, 30000)   // model still downloading or slow PC: use the backup voice this time
       this.jobs.set(id, d => {
         clearTimeout(late)
-        if (!d.audio || !d.rate) return res(undefined)
+        if (!d.audio || !d.rate) { this.neuralFailed ||= !this.neuralWorked; return res(undefined) }   // a one-off glitch just skips this line
+        this.neuralWorked = true
         const buf = this.ctx!.createBuffer(1, d.audio.length, d.rate); buf.copyToChannel(d.audio as Float32Array<ArrayBuffer>, 0); res(buf)
       })
       worker.postMessage({ id, text, voice: this.speaker })
@@ -199,14 +202,16 @@ class AudioEngine {
     await this.playClip(await this.ctx!.decodeAudioData(await r.arrayBuffer()))
   }
 
-  /** Backup: the system's own voice. Prefers a natural British female one (Edge: Sonia/Libby; macOS: a Premium/Enhanced voice). */
+  /** Backup only when Kokoro can't run at all: a natural-sounding British female system voice
+   *  (Edge: Sonia/Libby/Maisie; Chrome: Google UK English Female; macOS: Serena/Kate/Stephanie Premium or Enhanced).
+   *  If the system has none, stay quiet rather than use a robotic voice. */
   private sayBrowser(text: string) {
     return new Promise<void>(res => {
       if (!('speechSynthesis' in window)) return res()
       const u = new SpeechSynthesisUtterance(text)
-      const gb = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-') === 'en-GB')
-      const female = /sonia|libby|maisie|serena|stephanie|kate|martha|female|hazel|susan/i
-      u.voice = gb.find(v => female.test(v.name) && /natural|premium|enhanced|online/i.test(v.name)) ?? gb.find(v => female.test(v.name)) ?? gb[0] ?? null
+      const ukFemale = (v: SpeechSynthesisVoice) => v.lang.replace('_', '-') === 'en-GB' && /sonia|libby|maisie|serena|kate|stephanie|female/i.test(v.name)
+      u.voice = speechSynthesis.getVoices().find(v => ukFemale(v) && /natural|premium|enhanced|online|google/i.test(v.name)) ?? null
+      if (!u.voice) return res()
       u.lang = 'en-GB'; u.rate = 0.96
       u.onend = () => res(); u.onerror = () => res()
       setTimeout(res, 20000)            // never let a stuck voice stall the show
@@ -215,3 +220,5 @@ class AudioEngine {
   }
 }
 export const audio = new AudioEngine()
+// An AudioContext can't be swapped live: reload the page on edits instead of running two copies at once.
+import.meta.hot?.accept(() => location.reload())
