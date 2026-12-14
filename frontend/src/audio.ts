@@ -1,19 +1,43 @@
 import { API } from './api'
 
 /**
- * Everything you hear: a generative ambient bed, the "ding-dong" chime and the announcer.
- * The music is synthesised live in the browser (Web Audio), so there is no track to license.
+ * Everything you hear: a generative ambient score, the "ding-dong" chime and the announcer.
+ * The music works like Brian Eno's tape loops (Music for Airports): each voice repeats one note on its own
+ * loop length, and because the lengths never line up the notes keep meeting in new combinations.
+ * Synthesised live in the browser (Web Audio), so there is no track to license.
  */
+
+// Mix levels: the calibration knobs. Turn one down if it pokes out on your speakers.
+const MIX = { piano: 0.09, choir: 0.018, drone: 0.01, reverb: 0.9, echo: 0.25 }
+
+// [MIDI note, loop length in seconds, sound]. Ab major pentatonic, so whatever meets sounds consonant.
+const LOOPS: [number, number, 'piano' | 'choir'][] = [
+  [53, 19.7, 'choir'],   // F3
+  [56, 17.3, 'piano'],   // Ab3
+  [60, 23.1, 'piano'],   // C4
+  [63, 29.9, 'choir'],   // Eb4
+  [65, 21.7, 'piano'],   // F4
+  [68, 31.3, 'piano'],   // Ab4
+  [70, 37.1, 'choir'],   // Bb4
+  [72, 27.7, 'piano'],   // C5
+  [77, 43.9, 'piano'],   // F5
+]
+
+const mtof = (m: number) => 440 * 2 ** ((m - 69) / 12)
+const rand = (a: number, b: number) => a + Math.random() * (b - a)
+
 class AudioEngine {
   ctx: AudioContext | null = null
   private master!: GainNode
-  private music!: GainNode
+  private music!: GainNode      // everything musical; muted/ducked here
+  private bus!: GainNode        // instruments, feeding the reverb and tape echo
+  private padFilter!: BiquadFilterNode
   private voiceBus!: GainNode
-  private timer = 0
-  private step = 0
   musicOn = true
   voiceOn = true
   speech: 'browser' | 'piper' | 'off' = 'browser'
+  /** Kokoro voice. British: bf_emma (default), bf_isabella. American: af_heart, af_bella. Override with ?speaker= */
+  speaker = new URLSearchParams(location.search).get('speaker') ?? 'bf_emma'
 
   get running() { return this.ctx?.state === 'running' }
 
@@ -21,16 +45,29 @@ class AudioEngine {
   async start() {
     if (!this.ctx) {
       const ctx = this.ctx = new AudioContext()
-      this.master = ctx.createGain(); this.master.gain.value = 0.9; this.master.connect(ctx.destination)
-      this.voiceBus = ctx.createGain(); this.voiceBus.connect(this.master)
-      this.music = ctx.createGain(); this.music.gain.value = this.musicOn ? 1 : 0
-      // soft echo so the pads blur into each other
-      const delay = ctx.createDelay(2); delay.delayTime.value = 0.62
-      const fb = ctx.createGain(); fb.gain.value = 0.38
-      const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 1700
-      this.music.connect(tone); tone.connect(this.master)
-      tone.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(this.master)
-      this.timer = window.setInterval(() => this.compose(), 1000)
+      const gain = (v: number, to: AudioNode) => { const g = ctx.createGain(); g.gain.value = v; g.connect(to); return g }
+      this.master = gain(0.9, ctx.destination)
+      this.voiceBus = gain(1, this.master)
+      const glue = ctx.createDynamicsCompressor(); glue.threshold.value = -20; glue.ratio.value = 3; glue.connect(this.master)
+      this.music = gain(this.musicOn ? 1 : 0, glue)
+      this.bus = gain(1, this.music)
+      // a big, soft room
+      const verb = ctx.createConvolver(); verb.buffer = this.impulse(6); verb.connect(this.music)
+      this.bus.connect(gain(MIX.reverb, verb))
+      // slow tape echo, darker on every repeat
+      const echo = ctx.createDelay(4), tape = ctx.createBiquadFilter(); echo.delayTime.value = 2.3; tape.frequency.value = 1800
+      echo.connect(tape); tape.connect(gain(0.4, echo)); tape.connect(this.music)
+      this.bus.connect(gain(MIX.echo, echo))
+      // choir filter that slowly opens and closes
+      this.padFilter = ctx.createBiquadFilter(); this.padFilter.frequency.value = 800; this.padFilter.Q.value = 0.5; this.padFilter.connect(this.bus)
+      this.breathe(this.padFilter.frequency, 0.03, 300)
+      // faint drone on F, swelling very slowly
+      for (const [m, hz] of [[41, 0.021], [48, 0.017]]) {
+        const o = ctx.createOscillator(), g = gain(MIX.drone, this.bus); o.frequency.value = mtof(m); o.connect(g); o.start()
+        this.breathe(g.gain, hz, MIX.drone * 0.9)
+      }
+      window.setInterval(() => this.schedule(), 250)
+      if (this.voiceOn && this.speech === 'browser') this.neuralWorker()   // start loading the voice model now
     }
     try { await this.ctx.resume() } catch { /* still locked */ }
     return this.running
@@ -38,29 +75,54 @@ class AudioEngine {
 
   setMusic(on: boolean) { this.musicOn = on; if (this.ctx) this.music.gain.setTargetAtTime(on ? 1 : 0, this.ctx.currentTime, 0.5) }
 
-  // ---- generative ambient bed -------------------------------------------------
-  private chords = [[50, 57, 62, 66, 69], [47, 54, 59, 62, 66], [43, 50, 55, 59, 66], [45, 52, 57, 61, 64]] // Dmaj, Bm7, Gmaj7, A  (MIDI)
-  private scale = [62, 64, 66, 69, 71, 74, 76, 78, 81]                                                        // D major pentatonic
-  private compose() {
-    if (!this.running || !this.musicOn) return
-    const t = this.step++
-    if (t % 10 === 0) {                              // a new slow chord every 10 s
-      const chord = this.chords[Math.floor(t / 10) % this.chords.length]
-      chord.forEach((m, i) => this.note(m, 12, i === 0 ? 0.05 : 0.028, 3.5, 'sine', (Math.random() - 0.5) * 6))
-    }
-    if (Math.random() < 0.3) {                      // sparse bell notes on top
-      const m = this.scale[Math.floor(Math.random() * this.scale.length)]
-      this.note(m + (Math.random() < 0.25 ? 12 : 0), 3.5, 0.02, 0.02, 'triangle', 0, Math.random() * 0.8)
+  // ---- generative score ---------------------------------------------------------
+  private due: number[] = []    // when each loop next sounds, on the audio clock
+
+  /** Books notes a little ahead on the audio clock, so timing holds even when the tab is busy. */
+  private schedule() {
+    const now = this.ctx!.currentTime
+    if (!this.running || !this.musicOn) { this.due = []; return }
+    if (!this.due.length) this.due = LOOPS.map(() => now + rand(0.5, 14))      // loops drift in one by one
+    LOOPS.forEach(([note, every, sound], i) => {
+      if (this.due[i] < now - 1) this.due[i] = now + rand(0.1, every)          // tab was asleep: don't bunch up
+      for (; this.due[i] < now + 1.5; this.due[i] += every) sound === 'piano' ? this.piano(note, this.due[i]) : this.choir(note, this.due[i])
+    })
+  }
+
+  private breathe(p: AudioParam, hz: number, depth: number) {
+    const ctx = this.ctx!, lfo = ctx.createOscillator(), g = ctx.createGain()
+    lfo.frequency.value = hz; g.gain.value = depth; lfo.connect(g); g.connect(p); lfo.start()
+  }
+
+  /** Soft felt-piano tone: gentle attack, long natural decay. */
+  private piano(m: number, t: number) {
+    const ctx = this.ctx!, f = mtof(m), v = MIX.piano * rand(0.6, 1)
+    const car = ctx.createOscillator(), mod = ctx.createOscillator(), depth = ctx.createGain(), g = ctx.createGain()
+    car.frequency.value = f; mod.frequency.value = f * 2
+    depth.gain.setValueAtTime(f * 0.7, t); depth.gain.exponentialRampToValueAtTime(f * 0.01, t + 2.5)
+    mod.connect(depth); depth.connect(car.frequency)
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t + 9)
+    car.connect(g); g.connect(this.bus)
+    car.start(t); mod.start(t); car.stop(t + 9.1); mod.stop(t + 9.1)
+  }
+
+  /** Breathy "aah": two detuned saws through the slowly moving filter, fading in and out over ~11 s. */
+  private choir(m: number, t: number) {
+    const ctx = this.ctx!, g = ctx.createGain()
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(MIX.choir, t + 3)
+    g.gain.setValueAtTime(MIX.choir, t + 5); g.gain.exponentialRampToValueAtTime(0.0001, t + 11)
+    g.connect(this.padFilter)
+    for (const cents of [-7, 7]) {
+      const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = cents
+      o.connect(g); o.start(t); o.stop(t + 11.1)
     }
   }
-  private note(midi: number, dur: number, vol: number, attack: number, type: OscillatorType, detune = 0, delay = 0) {
-    const ctx = this.ctx!, t0 = ctx.currentTime + delay
-    const o = ctx.createOscillator(), g = ctx.createGain()
-    o.type = type; o.frequency.value = 440 * 2 ** ((midi - 69) / 12); o.detune.value = detune
-    g.gain.setValueAtTime(0.0001, t0)
-    g.gain.exponentialRampToValueAtTime(vol, t0 + attack)
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur)
-    o.connect(g); g.connect(this.music); o.start(t0); o.stop(t0 + dur + 0.1)
+
+  /** Reverb tail made from decaying noise - no sample files needed. */
+  private impulse(seconds: number) {
+    const ctx = this.ctx!, len = ctx.sampleRate * seconds, ir = ctx.createBuffer(2, len, ctx.sampleRate)
+    for (let ch = 0; ch < 2; ch++) ir.getChannelData(ch).forEach((_, i, d) => { d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3 })
+    return ir
   }
 
   // ---- ding-dong --------------------------------------------------------------
@@ -84,27 +146,67 @@ class AudioEngine {
   // ---- announcer --------------------------------------------------------------
   private duck(down: boolean) { if (this.ctx) this.music.gain.setTargetAtTime(!this.musicOn ? 0 : down ? 0.3 : 1, this.ctx.currentTime, 0.4) }
 
-  async announce(text: string) {
-    if (!this.voiceOn || this.speech === 'off' || !this.running) return
+  /** Renders the line, then calls show() and plays chime + voice together, so screen and speech stay in step. */
+  async announce(text: string, show: () => void = () => {}) {
+    if (!this.voiceOn || this.speech === 'off' || !this.running) return show()
+    const natural = this.speech === 'browser' ? await this.neural(text) : undefined   // takes a few seconds; the music carries on
+    show()
     this.duck(true)
     try {
       await this.chime()
-      if (this.speech === 'piper') await this.sayServer(text); else await this.sayBrowser(text)
+      if (natural) await this.playClip(natural)
+      else if (this.speech === 'piper') await this.sayServer(text)
+      else await this.sayBrowser(text)
     } finally { this.duck(false) }
   }
+
+  private worker?: Worker
+  private neuralFailed = false
+  private jobs = new Map<number, (d: { audio?: Float32Array; rate?: number }) => void>()
+  private jobId = 0
+  private neuralWorker() {
+    if (!this.worker) {
+      this.worker = new Worker(new URL('./voice.worker.ts', import.meta.url), { type: 'module' })
+      this.worker.onmessage = e => { this.jobs.get(e.data.id)?.(e.data); this.jobs.delete(e.data.id) }
+      this.worker.onerror = () => { this.neuralFailed = true; this.jobs.forEach(done => done({})); this.jobs.clear() }
+    }
+    return this.worker
+  }
+
+  /** Kokoro voice from the worker. Undefined while the model is still loading or if it can't run here. */
+  private neural(text: string): Promise<AudioBuffer | undefined> {
+    if (this.neuralFailed) return Promise.resolve(undefined)
+    const id = this.jobId++, worker = this.neuralWorker()
+    return new Promise(res => {
+      const late = setTimeout(() => { this.jobs.delete(id); res(undefined) }, 30000)   // model still downloading or slow PC: use the backup voice this time
+      this.jobs.set(id, d => {
+        clearTimeout(late)
+        if (!d.audio || !d.rate) return res(undefined)
+        const buf = this.ctx!.createBuffer(1, d.audio.length, d.rate); buf.copyToChannel(d.audio as Float32Array<ArrayBuffer>, 0); res(buf)
+      })
+      worker.postMessage({ id, text, voice: this.speaker })
+    })
+  }
+
+  private playClip(buf: AudioBuffer) {
+    const src = this.ctx!.createBufferSource(); src.buffer = buf; src.connect(this.voiceBus); src.start()
+    return new Promise(res => { src.onended = res })
+  }
+
   private async sayServer(text: string) {
     const r = await fetch(`${API}/api/speech`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) })
     if (r.status !== 200) return this.sayBrowser(text)
-    const buf = await this.ctx!.decodeAudioData(await r.arrayBuffer())
-    const src = this.ctx!.createBufferSource(); src.buffer = buf; src.connect(this.voiceBus); src.start()
-    await new Promise(res => { src.onended = res })
+    await this.playClip(await this.ctx!.decodeAudioData(await r.arrayBuffer()))
   }
+
+  /** Backup: the system's own voice. Prefers a natural British female one (Edge: Sonia/Libby; macOS: a Premium/Enhanced voice). */
   private sayBrowser(text: string) {
     return new Promise<void>(res => {
       if (!('speechSynthesis' in window)) return res()
       const u = new SpeechSynthesisUtterance(text)
-      const voices = speechSynthesis.getVoices()
-      u.voice = voices.find(v => v.lang === 'en-GB' && /natural|neural|online/i.test(v.name)) ?? voices.find(v => v.lang === 'en-GB') ?? null
+      const gb = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-') === 'en-GB')
+      const female = /sonia|libby|maisie|serena|stephanie|kate|martha|female|hazel|susan/i
+      u.voice = gb.find(v => female.test(v.name) && /natural|premium|enhanced|online/i.test(v.name)) ?? gb.find(v => female.test(v.name)) ?? gb[0] ?? null
       u.lang = 'en-GB'; u.rate = 0.96
       u.onend = () => res(); u.onerror = () => res()
       setTimeout(res, 20000)            // never let a stuck voice stall the show

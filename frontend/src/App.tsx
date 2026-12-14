@@ -78,7 +78,7 @@ export default function App() {
       while (!stop) {
         const line = latest.current.snap && next(latest.current.snap, latest.current.cam)
         const started = Date.now()
-        if (line) { setNow(line.text); await audio.announce(line.spoken) }
+        if (line) await audio.announce(line.spoken, () => setNow(line.text))   // text appears as the chime starts
         await new Promise(r => setTimeout(r, Math.max(4000, every - (Date.now() - started))))
       }
     }
@@ -107,8 +107,8 @@ export default function App() {
         {!sound && <button className="chip sound" onClick={() => audio.start().then(setSound)}>🔈 Click for sound</button>}
         <span className="spacer" />
         {snap?.weather && <span className="wx">{Math.round(snap.weather.tempC)}°C · {snap.weather.summary} · {Math.round(snap.weather.windMph)} mph</span>}
-        <span className="clock">{clock.toLocaleTimeString('en-GB', { timeZone: 'Europe/London' })}</span>
         <span className="date">{clock.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' })}</span>
+        <span className="clock">{clock.toLocaleTimeString('en-GB', { timeZone: 'Europe/London' })}</span>
       </header>
 
       <main>

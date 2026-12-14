@@ -71,15 +71,20 @@ environment variable, e.g. `NewcastleLive__Bus__ApiKey`.
 
 ## Sound
 
-- **Music** - generated live in the browser (slow pads + bell notes), so there is nothing to license.
+- **Music** - generated live in the browser, so there is nothing to license. Built like Eno's tape loops:
+  nine single notes (soft piano and "aah" voices) each repeat on their own loop length (17-44 s), so they
+  keep meeting in new combinations. Levels are the `MIX` constants at the top of `frontend/src/audio.ts`.
 - **Chime** - two-tone ding-dong before every announcement; the music dips while the voice speaks.
 - **Announcer** - reads the yellow "Now" line every 30 s, cycling through incidents, next Metro,
   camera on screen, journey times, buses, roadworks, car parks, weather and the time.
-  - `Speech:Engine = browser` uses the browser's own voice (Edge on Windows has good UK voices).
+  - `Speech:Engine = browser` speaks with Kokoro, an open (Apache-2.0) neural voice that runs inside the
+    browser - natural British female `bf_emma` by default, `?speaker=af_heart` etc. to change. The model
+    (~90 MB) downloads once and is cached. Until it is ready, or if it can't load, the browser's own voice
+    is used instead (Edge on Windows has good natural UK voices).
   - `Speech:Engine = piper` renders the voice on the server with Piper (free, offline). Use this for
     the YouTube stream: headless Chrome on Linux has no voices of its own.
 
-URL switches: `?music=0`, `?voice=0`, `?every=45` (seconds between announcements).
+URL switches: `?music=0`, `?voice=0`, `?every=45` (seconds between announcements), `?speaker=bf_isabella`.
 
 ## YouTube stream
 
