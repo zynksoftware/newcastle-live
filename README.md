@@ -20,6 +20,9 @@ start.cmd           # Windows   (winget install Microsoft.DotNet.SDK.8  then  wi
 ```
 Opens `http://localhost:5173`. When copying the folder to another machine, leave out `node_modules`, `bin` and `obj`.
 
+The base map needs a free CARTO key (carto.com/basemaps/apikey). Put it in `frontend/.env.local`
+(git-ignored, so create it on each machine):  `VITE_CARTO_KEY=your-key`
+
 **Docker**
 
 ```
@@ -43,7 +46,7 @@ cd frontend && npm install && npm run dev   # screen on http://localhost:5173
 | Buses | DfT Bus Open Data Service, SIRI-VM location feed | Free API key at data.bus-data.dft.gov.uk | `BODS_API_KEY` |
 | Metro trains + departures | Nexus real-time arrivals feed used by the Pop app | No key - **but not a published open API**, see below | `Metro` section |
 | Weather | Open-Meteo | No key (free tier is for non-commercial use) | `Weather:Url` |
-| Base map | CARTO dark tiles on OpenStreetMap data | No key; check CARTO's terms for commercial/public use | `MapView.tsx` |
+| Base map | CARTO dark tiles on OpenStreetMap data | Free API key at carto.com/basemaps/apikey | `VITE_CARTO_KEY` in `frontend/.env.local` |
 
 Any source without credentials, or that cannot be reached, shows **demo data** and the header says so
 (`DEMO DATA: …`). Set `AllowDemoData` to `false` in `backend/appsettings.json` to show nothing instead.

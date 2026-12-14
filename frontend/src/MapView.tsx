@@ -19,9 +19,11 @@ export function MapView({ config, snap, focusCamera }: { config: Config; snap: S
   useEffect(() => {
     const map = L.map(el.current!, { zoomControl: false, attributionControl: false, zoomSnap: 0.1, preferCanvas: true })
       .setView(config.centre, config.zoom)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19 }).addTo(map)
+    // CARTO needs a free API key (carto.com/basemaps/apikey), set as VITE_CARTO_KEY in frontend/.env.local
+    const tiles = (style: string) => `https://basemaps.cartocdn.com/rastertiles/${style}/{z}/{x}/{y}{r}.png?key=${import.meta.env.VITE_CARTO_KEY ?? ''}`
+    L.tileLayer(tiles('dark_nolabels'), { maxZoom: 19 }).addTo(map)
     map.createPane('labels').style.zIndex = '350'
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', pane: 'labels', opacity: 0.55 }).addTo(map)
+    L.tileLayer(tiles('dark_only_labels'), { pane: 'labels', opacity: 0.55 }).addTo(map)
 
     const st = new Map(config.metro.stations.map(s => [s.code, s]))
     for (const [line, codes] of Object.entries(config.metro.lines)) {
