@@ -1,0 +1,27 @@
+# docker compose up -d --build            -> dashboard at http://<server>:8088
+# docker compose --profile stream up -d   -> also pushes the page to YouTube Live
+services:
+  api:
+    build:
+      context: ./backend
+      args: { WITH_PIPER: "${WITH_PIPER:-0}" }
+    restart: unless-stopped
+    environment:
+      NewcastleLive__Utmc__Username: "${UTMC_USERNAME:-}"
+      NewcastleLive__Utmc__Password: "${UTMC_PASSWORD:-}"
+      NewcastleLive__Bus__ApiKey: "${BODS_API_KEY:-}"
+      NewcastleLive__Speech__Engine: "${SPEECH_ENGINE:-browser}"   # browser | piper | off
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: [api]
+    ports: ["8088:80"]
+  streamer:
+    profiles: [stream]
+    build: ./streamer
+    restart: unless-stopped
+    depends_on: [web]
+    shm_size: 1gb
+    environment:
+      PAGE_URL: "http://web/"
+      YOUTUBE_KEY: "${YOUTUBE_KEY:-}"

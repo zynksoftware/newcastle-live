@@ -1,0 +1,1052 @@
+{
+ "_note": "Coordinates are approximate (hand-entered). Platform list from the community metro-rti reference.",
+ "stations": [
+  {
+   "code": "APT",
+   "name": "Airport",
+   "lat": 55.0359,
+   "lon": -1.711,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "BDE",
+   "name": "Bede",
+   "lat": 54.975,
+   "lon": -1.4645,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "BFT",
+   "name": "Bank Foot",
+   "lat": 55.0138,
+   "lon": -1.6781,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "BTN",
+   "name": "Benton",
+   "lat": 55.0166,
+   "lon": -1.5607,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "BYK",
+   "name": "Byker",
+   "lat": 54.9762,
+   "lon": -1.5795,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James"
+    }
+   ]
+  },
+  {
+   "code": "BYW",
+   "name": "Brockley Whins",
+   "lat": 54.9596,
+   "lon": -1.4613,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "CAL",
+   "name": "Callerton Parkway",
+   "lat": 55.0288,
+   "lon": -1.701,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "CEN",
+   "name": "Central",
+   "lat": 54.9691,
+   "lon": -1.616,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton and South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport and St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "CHI",
+   "name": "Chichester",
+   "lat": 54.9858,
+   "lon": -1.432,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "CRD",
+   "name": "Chillingham Road",
+   "lat": 54.9829,
+   "lon": -1.5717,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James"
+    }
+   ]
+  },
+  {
+   "code": "CUL",
+   "name": "Cullercoats",
+   "lat": 55.0351,
+   "lon": -1.4365,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James"
+    }
+   ]
+  },
+  {
+   "code": "EBO",
+   "name": "East Boldon",
+   "lat": 54.9464,
+   "lon": -1.4203,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "FAW",
+   "name": "Fawdon",
+   "lat": 55.0137,
+   "lon": -1.6447,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "FEL",
+   "name": "Felling",
+   "lat": 54.9529,
+   "lon": -1.5713,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton and South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport and St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "FGT",
+   "name": "Fellgate",
+   "lat": 54.9552,
+   "lon": -1.495,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "FLE",
+   "name": "Four Lane Ends",
+   "lat": 55.0104,
+   "lon": -1.5786,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "GHD",
+   "name": "Gateshead",
+   "lat": 54.9614,
+   "lon": -1.6038,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton and South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport and St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "GST",
+   "name": "Gateshead Stadium",
+   "lat": 54.9578,
+   "lon": -1.588,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton and South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport and St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "HAY",
+   "name": "Haymarket",
+   "lat": 54.9774,
+   "lon": -1.6139,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton and South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport and St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "HDR",
+   "name": "Hadrian Road",
+   "lat": 54.992,
+   "lon": -1.5153,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James"
+    }
+   ]
+  },
+  {
+   "code": "HEB",
+   "name": "Hebburn",
+   "lat": 54.9727,
+   "lon": -1.5163,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton and South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "HOW",
+   "name": "Howdon",
+   "lat": 54.9957,
+   "lon": -1.4935,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James"
+    }
+   ]
+  },
+  {
+   "code": "HTH",
+   "name": "Heworth",
+   "lat": 54.9516,
+   "lon": -1.5558,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton and South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport and St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "ILF",
+   "name": "Ilford Road",
+   "lat": 55.0,
+   "lon": -1.6108,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton and South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport and St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "JAR",
+   "name": "Jarrow",
+   "lat": 54.9797,
+   "lon": -1.4937,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "JES",
+   "name": "Jesmond",
+   "lat": 54.9831,
+   "lon": -1.6054,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton and South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport and St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "KSP",
+   "name": "Kingston Park",
+   "lat": 55.0108,
+   "lon": -1.666,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "LBN",
+   "name": "Longbenton",
+   "lat": 55.0088,
+   "lon": -1.5915,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "MAN",
+   "name": "Manors",
+   "lat": 54.974,
+   "lon": -1.6048,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James"
+    }
+   ]
+  },
+  {
+   "code": "MLF",
+   "name": "Millfield",
+   "lat": 54.9065,
+   "lon": -1.404,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "MSN",
+   "name": "Monkseaton",
+   "lat": 55.0424,
+   "lon": -1.4592,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "MSP",
+   "name": "St Peters",
+   "lat": 54.9113,
+   "lon": -1.3838,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "MTS",
+   "name": "Monument",
+   "lat": 54.9737,
+   "lon": -1.6133,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton and South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport and St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "MTW",
+   "name": "Monument",
+   "lat": 54.9737,
+   "lon": -1.6133,
+   "platforms": [
+    {
+     "number": 3,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 4,
+     "towards": "To St. James"
+    }
+   ]
+  },
+  {
+   "code": "MWL",
+   "name": "Meadow Well",
+   "lat": 55.0054,
+   "lon": -1.4627,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James"
+    }
+   ]
+  },
+  {
+   "code": "NPK",
+   "name": "Northumberland Park",
+   "lat": 55.0308,
+   "lon": -1.5215,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "NSH",
+   "name": "North Shields",
+   "lat": 55.0083,
+   "lon": -1.449,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James"
+    }
+   ]
+  },
+  {
+   "code": "PAL",
+   "name": "Pallion",
+   "lat": 54.9113,
+   "lon": -1.419,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "PCM",
+   "name": "Percy Main",
+   "lat": 55.0003,
+   "lon": -1.4746,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James"
+    }
+   ]
+  },
+  {
+   "code": "PLI",
+   "name": "Park Lane",
+   "lat": 54.9033,
+   "lon": -1.384,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "PLW",
+   "name": "Pelaw",
+   "lat": 54.9523,
+   "lon": -1.5422,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton and South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport and St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "PMV",
+   "name": "Palmersville",
+   "lat": 55.0236,
+   "lon": -1.5372,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "RGC",
+   "name": "Regent Centre",
+   "lat": 55.0114,
+   "lon": -1.6223,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "SBN",
+   "name": "Seaburn",
+   "lat": 54.9296,
+   "lon": -1.3868,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "SFC",
+   "name": "Stadium of Light",
+   "lat": 54.9153,
+   "lon": -1.3838,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "SGF",
+   "name": "South Gosforth",
+   "lat": 55.0063,
+   "lon": -1.6082,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton and South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport and St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "SHL",
+   "name": "South Hylton",
+   "lat": 54.9041,
+   "lon": -1.4476,
+   "platforms": [
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "SJM",
+   "name": "St James",
+   "lat": 54.9741,
+   "lon": -1.621,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To South Shields"
+    }
+   ]
+  },
+  {
+   "code": "SMD",
+   "name": "Simonside",
+   "lat": 54.97,
+   "lon": -1.452,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "SMR",
+   "name": "Shiremoor",
+   "lat": 55.0367,
+   "lon": -1.504,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "SSS",
+   "name": "South Shields",
+   "lat": 54.9977,
+   "lon": -1.433,
+   "platforms": [
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "SUN",
+   "name": "Sunderland",
+   "lat": 54.9055,
+   "lon": -1.3823,
+   "platforms": [
+    {
+     "number": 2,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 3,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "TDK",
+   "name": "Tyne Dock",
+   "lat": 54.9769,
+   "lon": -1.4423,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "TYN",
+   "name": "Tynemouth",
+   "lat": 55.017,
+   "lon": -1.4287,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James"
+    }
+   ]
+  },
+  {
+   "code": "UNI",
+   "name": "University",
+   "lat": 54.9019,
+   "lon": -1.392,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "WBR",
+   "name": "Wansbeck Road",
+   "lat": 55.0145,
+   "lon": -1.6351,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport"
+    }
+   ]
+  },
+  {
+   "code": "WJS",
+   "name": "West Jesmond",
+   "lat": 54.9937,
+   "lon": -1.6096,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Hylton and South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To Airport and St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "WKG",
+   "name": "Walkergate",
+   "lat": 54.9855,
+   "lon": -1.559,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James"
+    }
+   ]
+  },
+  {
+   "code": "WMN",
+   "name": "West Monkseaton",
+   "lat": 55.041,
+   "lon": -1.4755,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James via Whitley Bay"
+    }
+   ]
+  },
+  {
+   "code": "WSD",
+   "name": "Wallsend",
+   "lat": 54.9912,
+   "lon": -1.534,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James"
+    }
+   ]
+  },
+  {
+   "code": "WTL",
+   "name": "Whitley Bay",
+   "lat": 55.0398,
+   "lon": -1.4425,
+   "platforms": [
+    {
+     "number": 1,
+     "towards": "To South Shields"
+    },
+    {
+     "number": 2,
+     "towards": "To St. James"
+    }
+   ]
+  }
+ ],
+ "lines": {
+  "green": [
+   "APT",
+   "CAL",
+   "BFT",
+   "KSP",
+   "FAW",
+   "WBR",
+   "RGC",
+   "SGF",
+   "ILF",
+   "WJS",
+   "JES",
+   "HAY",
+   "MTS",
+   "CEN",
+   "GHD",
+   "GST",
+   "FEL",
+   "HTH",
+   "PLW",
+   "FGT",
+   "BYW",
+   "EBO",
+   "SBN",
+   "SFC",
+   "MSP",
+   "SUN",
+   "PLI",
+   "UNI",
+   "MLF",
+   "PAL",
+   "SHL"
+  ],
+  "yellow": [
+   "SJM",
+   "MTW",
+   "MAN",
+   "BYK",
+   "CRD",
+   "WKG",
+   "WSD",
+   "HDR",
+   "HOW",
+   "PCM",
+   "MWL",
+   "NSH",
+   "TYN",
+   "CUL",
+   "WTL",
+   "MSN",
+   "WMN",
+   "SMR",
+   "NPK",
+   "PMV",
+   "BTN",
+   "FLE",
+   "LBN",
+   "SGF",
+   "ILF",
+   "WJS",
+   "JES",
+   "HAY",
+   "MTS",
+   "CEN",
+   "GHD",
+   "GST",
+   "FEL",
+   "HTH",
+   "PLW",
+   "HEB",
+   "JAR",
+   "BDE",
+   "SMD",
+   "TDK",
+   "CHI",
+   "SSS"
+  ]
+ }
+}
